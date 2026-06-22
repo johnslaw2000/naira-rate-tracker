@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>💱 Naira Rate Tracker</title>
+</head>
+<body>
+    <h1>💱 Naira Rate Tracker</h1>
+    <a href="/add">+ Add Rate</a>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Currency</th>
+                <th>Rate (₦)</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rate in rates %}
+            <tr>
+                <td>{{ rate[1] }}</td>
+                <td>₦{{ rate[2] }}</td>
+                <td>{{ rate[3] }}</td>
+                <td><a href="/delete/{{ rate[0] }}">Delete</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

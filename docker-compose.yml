@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - DB_NAME=nairadb
+      - DB_USER=nairauser
+      - DB_PASS=nairapass
+      - DB_HOST=db
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+
+    environment:
+      - POSTGRES_DB=nairadb
+      - POSTGRES_USER=nairauser
+      - POSTGRES_PASSWORD=nairapass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
