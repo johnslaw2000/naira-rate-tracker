@@ -1,18 +1,16 @@
-name: CI
+name: CI/CD
 
 on:
   push:
-    branches: [main ]
-  pull_request:
-    branches: [main ]
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -27,3 +25,19 @@ jobs:
         run: |
           export FLASK_SKIP_INIT=1
           python -c "import app; print('Naira Rate Tracker loaded!')"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Deploy to server
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd ~/naira-rate-tracker
+            git pull origin main
+            docker compose up -d --build
