@@ -7,9 +7,9 @@ app = Flask(__name__)
 metrics = PrometheusMetrics(app)
 def get_db():
     conn = psycopg2.connect(
-        dbname=os.environ.get("DB_NAME", "nairadb"),
-        user=os.environ.get("DB_USER", "nairauser"),
-        password=os.environ.get("DB_PASS", "nairapass"),
+        dbname=os.environ["DB_NAME"],
+        user=os.environ["DB_USER"],
+        password=os.environ["DB_PASS"],
         host=os.environ.get("DB_HOST", "db")
     )
     return conn

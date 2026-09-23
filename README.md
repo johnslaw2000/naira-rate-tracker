@@ -27,7 +27,7 @@ Ubuntu server (Docker Compose)
 - **CI/CD with GitHub Actions**: every push to `main` installs dependencies and smoke-tests the app, then deploys automatically over SSH
 - **Secrets management**: server IP, user and SSH key are stored as GitHub Actions secrets, not in the code
 - **Observability**: `prometheus_flask_exporter` exposes request metrics, which Prometheus scrapes and Grafana visualises
-- **12-factor config**: database settings come from environment variables
+- **12-factor config**: all credentials come from environment variables loaded from an uncommitted `.env` file
 - `FLASK_SKIP_INIT` flag lets CI import the app without needing a live database
 
 ## 🚀 Run it locally
@@ -35,8 +35,11 @@ Ubuntu server (Docker Compose)
 ```bash
 git clone https://github.com/johnslaw2000/naira-rate-tracker.git
 cd naira-rate-tracker
+cp .env.example .env      # then set your own passwords in .env
 docker compose up -d --build
 ```
+
+> Secrets are never committed: `docker-compose.yml` reads them from `.env`, and Compose refuses to start if a required value is missing.
 
 | Service | URL |
 |---|---|
@@ -50,7 +53,7 @@ Python · Flask · PostgreSQL · Docker · Docker Compose · GitHub Actions · P
 
 ## 🗺️ Roadmap
 
-- [ ] Move credentials into a `.env` file / Docker secrets
+- [x] Move credentials out of the repo into a `.env` file
 - [ ] Add pytest unit tests to the pipeline
 - [ ] Build and push images to GitHub Container Registry, tagged by commit SHA
 - [ ] Put Nginx + HTTPS (Let's Encrypt) in front of the app
